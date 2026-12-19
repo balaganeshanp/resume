@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Balaganeshan P — Full Stack Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Balaganeshan P, a Full Stack Software Developer with 3+ years of experience in .NET Core, C#, Angular, React, TypeScript, PostgreSQL, RAG, vector search, and MCP."
+    />
+    <link rel="canonical" href="https://balaganeshanp.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Balaganeshan P — Full Stack Software Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Software Developer building scalable web applications and AI-powered assistant workflows with .NET Core, React, Angular, PostgreSQL, RAG, and MCP."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://balaganeshanp.github.io/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Balaganeshan P — Full Stack Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Software Developer with 3+ years of experience in .NET Core, C#, Angular, React, TypeScript, PostgreSQL, AI Agents, RAG, and MCP."
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flicker (runs synchronously before first paint) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    <!-- Structured Data (verified profile details only) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Balaganeshan P",
+        "jobTitle": "Full Stack Software Developer",
+        "url": "https://balaganeshanp.github.io/",
+        "email": "mailto:rambala1102@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Syncfusion Pvt. Ltd."
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Government College of Engineering, Srirangam"
+        },
+        "sameAs": [
+          "https://github.com/balaganeshanp",
+          "https://www.linkedin.com/in/balaganeshanp"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
