@@ -23,37 +23,39 @@ describe('Navbar navigation', () => {
   });
 
   it('toggles mobile navigation drawer and closes on Escape or link click', async () => {
-    const user = userEvent.setup();
+    // Allow interacting with the responsive menu toggle in jsdom where the 1024px
+    // desktop media query hides `.menuButton` and suppresses its computed accName.
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
     render(<App />);
 
-    // jsdom defaults to a 1024px viewport where the desktop media query hides .menuButton
-    const openBtn = screen.getByRole('button', { name: /open navigation menu/i, hidden: true });
-    expect(openBtn).toHaveAttribute('aria-expanded', 'false');
+    const menuButton = document.querySelector<HTMLButtonElement>(
+      'button[aria-controls="mobile-navigation"]',
+    );
+    expect(menuButton).not.toBeNull();
+    expect(menuButton).toHaveAttribute('aria-label', 'Open navigation menu');
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
 
-    await user.click(openBtn);
-    const mobileNav = screen.getByRole('navigation', { name: /mobile navigation/i, hidden: true });
+    await user.click(menuButton!);
+    expect(menuButton).toHaveAttribute('aria-label', 'Close navigation menu');
+    expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+
+    const mobileNav = document.getElementById('mobile-navigation');
     expect(mobileNav).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /close navigation menu/i, hidden: true }),
-    ).toHaveAttribute('aria-expanded', 'true');
+    expect(mobileNav).toHaveAttribute('aria-label', 'Mobile navigation');
 
     await user.keyboard('{Escape}');
     await waitFor(() => {
-      expect(
-        screen.queryByRole('navigation', { name: /mobile navigation/i, hidden: true }),
-      ).not.toBeInTheDocument();
+      expect(document.getElementById('mobile-navigation')).not.toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole('button', { name: /open navigation menu/i, hidden: true }));
-    const reopenedNav = screen.getByRole('navigation', {
-      name: /mobile navigation/i,
-      hidden: true,
-    });
-    await user.click(within(reopenedNav).getByRole('link', { name: 'Projects', hidden: true }));
+    await user.click(menuButton!);
+    const reopenedNav = document.getElementById('mobile-navigation');
+    expect(reopenedNav).toBeInTheDocument();
+    const projectsLink = reopenedNav!.querySelector<HTMLAnchorElement>('a[href="#projects"]');
+    expect(projectsLink).not.toBeNull();
+    await user.click(projectsLink!);
     await waitFor(() => {
-      expect(
-        screen.queryByRole('navigation', { name: /mobile navigation/i, hidden: true }),
-      ).not.toBeInTheDocument();
+      expect(document.getElementById('mobile-navigation')).not.toBeInTheDocument();
     });
   });
 });
