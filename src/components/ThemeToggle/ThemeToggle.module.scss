@@ -1,0 +1,31 @@
+@use '../../styles/mixins' as m;
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  @include m.touch-target;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+
+  &:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    background-color: var(--bg-surface-elevated);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  @include m.focus-ring;
+}

@@ -1,0 +1,96 @@
+import type { ExperienceItem } from '@/types';
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: 'syncfusion',
+    company: 'Syncfusion Pvt. Ltd.',
+    role: 'Software Developer',
+    location: 'Chennai, India',
+    duration: 'October 2023 – Present',
+    isCurrent: true,
+    type: 'full-time',
+    summary:
+      'Develop full-stack product features across Angular, React, .NET Core, C#, PostgreSQL, and Entity Framework Core. Build product interfaces, REST APIs, and data-access components while delivering production features and fixes within engineering standards.',
+    products: [
+      {
+        name: 'BoldAgent',
+        duration: 'August 2025 – Present',
+        description:
+          'Contributing to an AI assistant platform with frontend and backend development, AI agent capabilities, and knowledge retrieval workflows.',
+        responsibilities: [
+          'Developed AI chat interfaces using React and TypeScript.',
+          'Worked on backend API development using .NET Core.',
+          'Implemented and integrated PostgreSQL-based data functionality.',
+          'Worked with Retrieval-Augmented Generation (RAG).',
+          'Worked with embeddings and vector search using pgvector.',
+          'Contributed to function/tool-calling workflows.',
+          'Worked on AI agent workflows and Model Context Protocol (MCP) integrations.',
+        ],
+        technologies: [
+          'React',
+          'TypeScript',
+          '.NET Core',
+          'PostgreSQL',
+          'pgvector',
+          'Entity Framework Core',
+          'RAG',
+          'Embeddings',
+          'Vector Search',
+          'Function/Tool Calling',
+          'AI Agents',
+          'MCP',
+        ],
+      },
+      {
+        name: 'BoldChat',
+        duration: 'October 2023 – August 2025',
+        description:
+          'Worked on a real-time customer support platform, contributing to customer chat interfaces, agent portal functionality, backend APIs, and database components.',
+        responsibilities: [
+          'Developed and maintained customer-facing chat interfaces.',
+          'Worked on agent portal features.',
+          'Developed and integrated backend APIs.',
+          'Worked with real-time communication using WebSockets.',
+          'Implemented application features and resolved software issues.',
+          'Worked with Angular, TypeScript, .NET Core, C#, PostgreSQL, and Entity Framework Core.',
+        ],
+        technologies: [
+          'Angular',
+          'TypeScript',
+          'WebSockets',
+          'HTML',
+          'SCSS',
+          '.NET Core',
+          'C#',
+          'PostgreSQL',
+          'Entity Framework Core',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'chella-software',
+    company: 'Chella Software Pvt. Ltd.',
+    role: 'Software Engineer Intern',
+    location: 'Madurai, India',
+    duration: 'March 2023 – May 2023',
+    isCurrent: false,
+    type: 'internship',
+    highlights: [
+      'Worked on financial software development.',
+      'Gained practical development experience using C.',
+    ],
+    technologies: ['C'],
+  },
+  {
+    id: 'cdac',
+    company: 'C-DAC',
+    role: 'Intern',
+    location: 'Chennai, India',
+    duration: 'July 2022 – August 2022',
+    isCurrent: false,
+    type: 'internship',
+    highlights: ['Completed internship training focused on Java and MySQL.'],
+    technologies: ['Java', 'MySQL'],
+  },
+];

@@ -1,0 +1,225 @@
+@use '../../styles/breakpoints' as bp;
+@use '../../styles/mixins' as m;
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  padding-left: var(--space-6);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 7px;
+    width: 1px;
+    background-color: var(--border-strong);
+  }
+
+  @include bp.respond-to('md') {
+    padding-left: var(--space-8);
+
+    &::before {
+      left: 9px;
+    }
+  }
+}
+
+.item {
+  position: relative;
+}
+
+.marker {
+  position: absolute;
+  top: 26px;
+  left: calc(-1 * var(--space-6) + 2px);
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-canvas);
+  border: 2px solid var(--border-strong);
+
+  @include bp.respond-to('md') {
+    left: calc(-1 * var(--space-8) + 4px);
+  }
+}
+
+.markerCurrent {
+  border-color: var(--accent-secondary);
+  background-color: var(--accent-secondary);
+  box-shadow: 0 0 0 4px var(--accent-secondary-subtle);
+}
+
+.card {
+  @include m.surface-panel;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+
+  @include bp.respond-to('md') {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.roleBlock {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.companyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.metaIcon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.company {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.currentBadge,
+.typeBadge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.currentBadge {
+  background-color: var(--accent-secondary-subtle);
+  color: var(--accent-secondary);
+}
+
+.typeBadge {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.role {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex-shrink: 0;
+
+  @include bp.respond-to('md') {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.summary {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.products {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.productCard {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.productHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  @include bp.respond-to('sm') {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+}
+
+.productName {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.productDuration {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.productDesc {
+  font-size: 0.925rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.bulletList {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.125rem;
+  list-style: disc;
+
+  li {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+
+    &::marker {
+      color: var(--accent-primary);
+    }
+  }
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.techTag {
+  font-size: 0.725rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
