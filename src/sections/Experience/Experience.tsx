@@ -25,7 +25,7 @@ export function Experience() {
               />
 
               <Reveal delay={index * 0.05} className={styles.card}>
-                <header className={styles.header}>
+                <div className={styles.header}>
                   <div className={styles.roleBlock}>
                     <div className={styles.companyRow}>
                       <Building2 size={16} className={styles.metaIcon} aria-hidden="true" />
@@ -51,7 +51,7 @@ export function Experience() {
                       <span>{exp.location}</span>
                     </span>
                   </div>
-                </header>
+                </div>
 
                 {exp.summary ? <p className={styles.summary}>{exp.summary}</p> : null}
 
