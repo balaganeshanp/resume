@@ -55,7 +55,22 @@ export function useActiveSection(sectionIds: readonly string[], fallbackId = 'ho
 
     elements.forEach((el) => observer.observe(el));
 
-    return () => observer.disconnect();
+    const handleScrollEnd = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight > 0 && scrollBottom >= docHeight - 24) {
+        setActiveId(sectionIds[sectionIds.length - 1]);
+      } else if (window.scrollY < 48) {
+        setActiveId(fallbackId);
+      }
+    };
+
+    window.addEventListener('scroll', handleScrollEnd, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScrollEnd);
+    };
   }, [sectionIds, fallbackId]);
 
   return activeId;
