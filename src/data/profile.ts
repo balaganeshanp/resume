@@ -1,6 +1,6 @@
 import type { ProfileData } from '@/types';
 
-export const RESUME_URL = '/resume.pdf';
+export const RESUME_URL = `${import.meta.env.BASE_URL}resume.pdf`;
 export const RESUME_DOWNLOAD_NAME = 'Balaganeshan-P-Resume.pdf';
 
 export const PROFILE: ProfileData = {

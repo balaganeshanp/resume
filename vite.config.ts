@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
-  // User GitHub Pages site (https://balaganeshanp.github.io) deploys at root '/'
-  base: '/',
+  // GitHub Pages project site (https://balaganeshanp.github.io/resume/) deploys under '/resume/'
+  base: '/resume/',
   plugins: [react()],
   resolve: {
     alias: {
