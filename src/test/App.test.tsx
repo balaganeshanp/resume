@@ -13,7 +13,7 @@ describe('Portfolio App', () => {
     ).toBeInTheDocument();
 
     const resumeLink = screen.getByRole('link', { name: /download resume/i });
-    expect(resumeLink).toHaveAttribute('href', '/resume.pdf');
+    expect(resumeLink).toHaveAttribute('href', `${import.meta.env.BASE_URL}resume.pdf`);
     expect(resumeLink).toHaveAttribute('download', 'Balaganeshan-P-Resume.pdf');
 
     const profileLinks = screen.getByLabelText(/profile links/i);
